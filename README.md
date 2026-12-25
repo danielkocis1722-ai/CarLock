@@ -1,56 +1,33 @@
-# Welcome to your Expo app 👋
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/art/dark.png">
+  <img src="./.github/art/light.png" alt="A parked car under a streetlight beside a lake." width="100%">
+</picture>
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# CarLock
 
-## Get started
+“Did I lock the car?” CarLock turns a Bluetooth disconnect into a reminder while the parking stop is still fresh in your mind.
 
-1. Install dependencies
+**Android** · Expo SDK 57 · React Native · TypeScript · Kotlin
 
-   ```bash
-   npm install
-   ```
+### How it works
 
-2. Start the app
+Pair your phone with the car in Android, then choose that device in **Settings**. CarLock follows the selected connection and can send a reminder when it drops. Once you have checked the doors, confirm the lock in the app.
 
-   ```bash
-   npx expo start
-   ```
+**A disconnect is a cue to check.** CarLock records your confirmation. It has no direct reading from the vehicle’s door locks.
 
-In the output, you'll find options to open the app in a
+### Try it on a phone
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Use a physical Android device with Bluetooth, a paired device and an Android development environment. The local Kotlin module requires a [native development build](https://docs.expo.dev/guides/local-app-development/).
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm ci
+npx expo run:android --device
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Allow Bluetooth and notification access when prompted. Select the paired device, connect and disconnect while parked, then check the reminder and confirmation flow. Reopen the app to check the stored state.
 
-### Other setup steps
+For later sessions, run `npx expo start --dev-client`. Rebuild after changing native code. Run `npm run lint` for the Expo lint checks.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Inside the project
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+[Home screen](src/app/index.tsx) shows the current state and handles confirmation. [Settings](src/app/settings.tsx) lists paired devices. The [Bluetooth module](modules/carlock-bluetooth) bridges the React Native screens and Android’s connection events.
